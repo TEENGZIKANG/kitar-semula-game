@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Custom_ToonGlassFactory
+  m_Shader: {fileID: 4800000, guid: 69d07dbb454d4a54588ee7534aea9c5e, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _ANIMATE_ON
+  - _CUTAWAY_ON
+  - _GLASSPILE_ON
+  - _SIGN_ON
+  - _SOFTSHADOWS_ON
+  - _SPARKLE_ON
+  - _STEAM_ON
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _AnimSpeed: 1
+    - _Animate: 1
+    - _CutDepth: 0.24
+    - _CutWidth: 0.34
+    - _Cutaway: 1
+    - _GlassPile: 1
+    - _Gloss: 0.3
+    - _LightPitch: 58
+    - _LightYaw: 127
+    - _ShadowSoftness: 0.25
+    - _ShadowThreshold: 0.45
+    - _Sign: 1
+    - _SoftShadows: 1
+    - _Sparkle: 1
+    - _Steam: 1
+    - _TowerCols: 3
+    - _TowerDepth: 0.3
+    - _TowerFloors: 3
+    - _TowerWidth: 0.28
+    - _WingDepth: 0.36
+    - _WingHeight: 0.2
+    - _WingWidth: 0.712
+    - _WingWindows: 3
+    - _YardBins: 3
+    m_Colors:
+    - _BaseColor: {r: 0.86, g: 0.82, b: 0.7, a: 1}
+    - _BinBlue: {r: 0.39999998, g: 0.65, b: 0.95, a: 1}
+    - _BinBrown: {r: 0.65, g: 0.41999996, b: 0.24999997, a: 1}
+    - _BinGreen: {r: 0.29999998, g: 0.7, b: 0.34999996, a: 1}
+    - _ConveyorColor: {r: 0.24999997, g: 0.25999996, b: 0.29999998, a: 1}
+    - _FloorColor: {r: 0.54999995, g: 0.5, b: 0.45, a: 1}
+    - _FrameColor: {r: 0.97999996, g: 0.96, b: 0.9, a: 1}
+    - _FurnaceColor: {r: 1, g: 0.5, b: 0.11999995, a: 1}
+    - _FurnaceRingColor: {r: 0.29999998, g: 0.29999998, b: 0.34999996, a: 1}
+    - _GlassColor: {r: 0.39999998, g: 0.65, b: 0.92, a: 1}
+    - _GlassPileColor: {r: 0.34999996, g: 0.8, b: 0.5, a: 1}
+    - _InnerWallColor: {r: 0.82, g: 0.74, b: 0.6, a: 1}
+    - _MachineColor: {r: 0.62, g: 0.65999997, b: 0.73, a: 1}
+    - _MetalColor: {r: 0.58, g: 0.62, b: 0.7, a: 1}
+    - _PlinthColor: {r: 0.72, g: 0.62, b: 0.47999996, a: 1}
+    - _RoofColor: {r: 0.82, g: 0.62, b: 0.43999997, a: 1}
+    - _RoofLipColor: {r: 0.96, g: 0.88, b: 0.72, a: 1}
+    - _ShadowColor: {r: 0.62, g: 0.6399999, b: 0.88, a: 1}
+    - _SignColor: {r: 0.21999997, g: 0.45, b: 0.85, a: 1}
+    - _SignLetterColor: {r: 0.96999997, g: 0.96999997, b: 1, a: 1}
+    - _SmokeColor: {r: 0.96999997, g: 0.96999997, b: 1, a: 1}
+    - _TowerColor: {r: 0.96999997, g: 0.92, b: 0.8, a: 1}
+    - _TrimColor: {r: 0.27999997, g: 0.52, b: 0.88, a: 1}
+    - _WallColor: {r: 0.94, g: 0.86, b: 0.7, a: 1}
+    - _YardColor: {r: 0.74, g: 0.72, b: 0.65999997, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

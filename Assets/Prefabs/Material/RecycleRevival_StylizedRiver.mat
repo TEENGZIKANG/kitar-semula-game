@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: RecycleRevival_StylizedRiver
+  m_Shader: {fileID: 4800000, guid: 68bd0b8722378034a95d4803f8c531cf, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _LEFTBANK_ON
+  - _RIGHTBANK_ON
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _BankWidth: 0.8
+    - _BarLength: 3.5
+    - _BendAmplitude: 0
+    - _BendLength: 12.1
+    - _CenterBar: 0
+    - _CenterStones: 0.35
+    - _ColorVariation: 1
+    - _FlowSpeed: 0.67
+    - _FoamStrength: 0.072
+    - _FoamWidth: 0.343
+    - _LeftBank: 1
+    - _MeshSize: 10
+    - _RightBank: 1
+    - _RippleStrength: 0.084
+    - _RiverWidth: 1.1
+    - _Seed: 0
+    - _ShallowWidth: 0.93
+    - _ShoreWobble: 0.232
+    - _StoneScale: 0.9
+    - _StoneSize: 0.6
+    - _Stones: 0.35
+    - _WaveHeight: 0.035
+    - _WaveScale: -9
+    - _WaveSpeed: 0.65
+    m_Colors:
+    - _DeepColor: {r: 0.025, g: 0.27999997, b: 0.47999996, a: 1}
+    - _FoamColor: {r: 0.75, g: 0.95, b: 0.91, a: 1}
+    - _GroundColor: {r: 0.73, g: 0.87, b: 0.61, a: 1}
+    - _GroundDark: {r: 0.62, g: 0.8, b: 0.5, a: 1}
+    - _SandColor: {r: 0.93, g: 0.85, b: 0.62, a: 1}
+    - _ShallowColor: {r: 0.11999995, g: 0.65, b: 0.75, a: 1}
+    - _StoneColor: {r: 0.65999997, g: 0.68, b: 0.72, a: 1}
+    - _StoneDark: {r: 0.41999996, g: 0.43999997, b: 0.5, a: 1}
+    - _WaveColor: {r: 0.47999996, g: 0.88, b: 0.88, a: 1}
+    - _WetSandColor: {r: 0.78, g: 0.68, b: 0.45999992, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

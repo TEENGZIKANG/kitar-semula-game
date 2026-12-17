@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: CounterMat
+  m_Shader: {fileID: 4800000, guid: 928f611083c155b43af0f7222061b451, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Bands: 3
+    - _BaseHeight: 0.1
+    - _BumpScale: 0.6
+    - _CarveCubby: 1
+    - _CubbyDepth: 0.16
+    - _CubbyHeight: 0.22
+    - _CubbyWidth: 0.42
+    - _EdgeHighlightStrength: 0.45
+    - _EdgeHighlightWidth: 0.022
+    - _GrainScale: 4.5
+    - _GrainStrength: 0.35
+    - _GrimeScale: 2
+    - _GrimeStrength: 0.18
+    - _HighlightAmount: 0
+    - _KickplateHeight: 0.1
+    - _KickplateInset: 0.08
+    - _OutlineWidth: 0.0275
+    - _PanelInsetX: 0.14
+    - _PanelInsetY: 0.06
+    - _RimIntensity: 0.22
+    - _RimPower: 3.2
+    - _RimStrength: 0.25
+    - _ShadowAmount: 0.409
+    - _StepSoftness: 0.02
+    - _SteppedBackCorner: 1
+    - _Steps: 3
+    - _TopLipHeight: 0.1292
+    - _TopLipOverhang: 0.04
+    - _TopSlopeThreshold: 0.78
+    - _TopWearStrength: 0.3
+    - _TopWellMargin: 0.14
+    - _WearScale: 32
+    - _WearStrength: 0.1
+    m_Colors:
+    - _BaseKickColor: {r: 0.33999997, g: 0.35999998, b: 0.39999998, a: 1}
+    - _BodyColor: {r: 0.52, g: 0.21999997, b: 0.17999998, a: 1}
+    - _EdgeHighlightColor: {r: 0.95, g: 0.8399999, b: 0.65, a: 1}
+    - _GrainDarkColor: {r: 0.35999998, g: 0.19999996, b: 0.09999997, a: 1}
+    - _HighlightColor: {r: 1, g: 0.85, b: 0.45, a: 1}
+    - _InsetPanelColor: {r: 0.72, g: 0.68, b: 0.58, a: 1}
+    - _JarColor: {r: 1, g: 0.8, b: 0.24999997, a: 1}
+    - _LightDir: {r: 0.4, g: 0.8, b: -0.3, a: 0}
+    - _OutlineColor: {r: 0.14999998, g: 0.079999976, b: 0.049999982, a: 1}
+    - _PanelColor: {r: 0.68, g: 0.41999996, b: 0.23999995, a: 1}
+    - _RecessColor: {r: 0.23999995, g: 0.14999998, b: 0.09999997, a: 1}
+    - _RegisterColor: {r: 0.34999996, g: 0.75, b: 0.85, a: 1}
+    - _RimColor: {r: 1, g: 0.88, b: 0.68, a: 1}
+    - _ScreenColor: {r: 0.41999996, g: 0.72, b: 0.54999995, a: 1}
+    - _ShadowTint: {r: 0.27999997, g: 0.23999995, b: 0.35999998, a: 1}
+    - _TopColor: {r: 0.96999997, g: 0.9, b: 0.78, a: 1}
+    - _TopWearColor: {r: 0.72, g: 0.5, b: 0.29999998, a: 1}
+    - _TopWellColor: {r: 0.19999996, g: 0.21999997, b: 0.24999997, a: 1}
+    - _TrimColor: {r: 0.41999996, g: 0.23999995, b: 0.11999995, a: 1}
+    - _WoodColor: {r: 0.56, g: 0.33999997, b: 0.17999998, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

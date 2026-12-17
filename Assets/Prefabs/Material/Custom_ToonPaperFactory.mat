@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Custom_ToonPaperFactory
+  m_Shader: {fileID: 4800000, guid: 2c17b0ab47d06da42bd810cf6f1ccc71, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _ANIMATE_ON
+  - _CHIMNEYS_ON
+  - _FORKLIFT_ON
+  - _RAILINGS_ON
+  - _SIGN_ON
+  - _SOFTSHADOWS_ON
+  - _TANK_ON
+  - _TREES_ON
+  - _WINDOWS_ON
+  - _YARDPROPS_ON
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _AnimSpeed: 1
+    - _Animate: 1
+    - _Chimneys: 1
+    - _Forklift: 1
+    - _Gloss: 0.25
+    - _LightPitch: 58
+    - _LightYaw: 127
+    - _Railings: 1
+    - _ShadowSoftness: 0.25
+    - _ShadowThreshold: 0.45
+    - _Sign: 1
+    - _SoftShadows: 1
+    - _Stacks: 3
+    - _Tank: 1
+    - _Trees: 1
+    - _Windows: 1
+    - _YardProps: 1
+    m_Colors:
+    - _AwningColor: {r: 0.5, g: 0.53999996, b: 0.74, a: 1}
+    - _BaseColor: {r: 0.76, g: 0.68, b: 0.6399999, a: 1}
+    - _BinGreen: {r: 0.27999997, g: 0.68, b: 0.31999996, a: 1}
+    - _CabinetColor: {r: 0.65999997, g: 0.68, b: 0.74, a: 1}
+    - _CardboardColor: {r: 0.8, g: 0.6, b: 0.37999994, a: 1}
+    - _ConveyorColor: {r: 0.21999997, g: 0.21999997, b: 0.27999997, a: 1}
+    - _DarkColor: {r: 0.15999997, g: 0.16999996, b: 0.21999997, a: 1}
+    - _FrameColor: {r: 0.97999996, g: 0.96, b: 0.9, a: 1}
+    - _GlassColor: {r: 0.34999996, g: 0.65, b: 0.95, a: 1}
+    - _GreenColor: {r: 0.29999998, g: 0.65, b: 0.25999996, a: 1}
+    - _LeafColor: {r: 0.39999998, g: 0.74, b: 0.25999996, a: 1}
+    - _LeafDark: {r: 0.19999996, g: 0.5, b: 0.21999997, a: 1}
+    - _PaperColor: {r: 0.96999997, g: 0.95, b: 0.9, a: 1}
+    - _PaperShade: {r: 0.8, g: 0.77, b: 0.72, a: 1}
+    - _PlinthColor: {r: 0.5, g: 0.52, b: 0.65999997, a: 1}
+    - _ScrapColor: {r: 0.88, g: 0.82, b: 0.74, a: 1}
+    - _ShadowColor: {r: 0.62, g: 0.6399999, b: 0.88, a: 1}
+    - _SignColor: {r: 0.23999995, g: 0.58, b: 0.27999997, a: 1}
+    - _SignLetterColor: {r: 0.97999996, g: 0.97999996, b: 0.96, a: 1}
+    - _SteamColor: {r: 0.96999997, g: 0.96999997, b: 1, a: 1}
+    - _SteelColor: {r: 0.45999992, g: 0.47999996, b: 0.65999997, a: 1}
+    - _StrapColor: {r: 0.95, g: 0.54999995, b: 0.14999998, a: 1}
+    - _TankColor: {r: 0.96, g: 0.93, b: 0.85, a: 1}
+    - _TrunkColor: {r: 0.54999995, g: 0.35999998, b: 0.21999997, a: 1}
+    - _WallColor: {r: 0.96, g: 0.9, b: 0.78, a: 1}
+    - _WoodColor: {r: 0.8, g: 0.52, b: 0.21999997, a: 1}
+    - _YardColor: {r: 0.52, g: 0.52, b: 0.62, a: 1}
+    - _YellowColor: {r: 1, g: 0.72, b: 0.11999995, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

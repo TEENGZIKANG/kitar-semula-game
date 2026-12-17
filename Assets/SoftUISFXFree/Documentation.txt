@@ -1,0 +1,40 @@
+Soft UI SFX Free
+
+Documentation. 25 sounds as WAV (48 kHz, 24-bit, mono; confirm_01, confirm_03, confirm_pluck_01, notify_01, notify_03, swish_01, coin, level_up in stereo), one AudioClip each, a folder
+per kind:
+
+  clicks/ (3)
+    click_01, click_wood_01, click_pop_01
+  hover/ (2)
+    hover_01, hover_tick_01
+  toggles/ (2)
+    toggle_on_01, toggle_off_01
+  confirm/ (3)
+    confirm_01, confirm_03, confirm_pluck_01
+  cancel/ (2)
+    cancel_01, back_01
+  error/ (2)
+    error_01, error_buzz_01
+  notification/ (2)
+    notify_01, notify_03
+  pop/ (2)
+    pop_01, bubble_01
+  windows/ (2)
+    open_01, close_01
+  swish/ (1)
+    swish_01
+  typing/ (1)
+    type_01
+  reward/ (2)
+    coin, level_up
+  drag/ (1)
+    drop_01
+
+  Demo/SoftUISFXFreeDemo.unity   a button per sound
+
+Play one with AudioSource.PlayOneShot(clip). The WAVs import in any Unity version; the demo
+scene needs Unity 6.3 or later.
+
+
+Each file carries its type's prefix (T_ texture, M_ material, PF_ prefab, L_ scene, SH_ shader, AN_ clip,
+AC_ controller, A_ audio, SM_ mesh, F_ font, DA_ data asset); this guide names files without it.

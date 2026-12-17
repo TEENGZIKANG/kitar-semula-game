@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Custom_ToonTree
+  m_Shader: {fileID: 4800000, guid: c9c0db40b2d5ada4db7211b13439fe89, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _ANIMATE_ON
+  - _GROUNDPATCH_ON
+  - _USEGLOBALNIGHT_ON
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _Animate: 1
+    - _Blobs: 6
+    - _CanopyWidth: 0.28
+    - _Fruit: 0
+    - _Gloss: 0.1
+    - _GroundPatch: 1
+    - _LeafPuff: 1
+    - _Lean: -0.12
+    - _LightPitch: 58
+    - _LightYaw: 127
+    - _NightAmount: 0
+    - _PatchSize: 0.32
+    - _PineTiers: 4
+    - _Seed: 1
+    - _ShadowSoftness: 0.25
+    - _ShadowThreshold: 0.45
+    - _Snow: 0
+    - _SoftShadows: 0
+    - _TreeHeight: 0.5
+    - _TreeType: 0
+    - _UseGlobalNight: 1
+    - _Wind: 0.4
+    m_Colors:
+    - _FruitColor: {r: 0.9, g: 0.24999997, b: 0.24999997, a: 1}
+    - _GroundColor: {r: 0.73, g: 0.87, b: 0.61, a: 1}
+    - _LeafColor: {r: 0.29999998, g: 0.62, b: 0.29999998, a: 1}
+    - _LeafColor2: {r: 0.54999995, g: 0.8, b: 0.34999996, a: 1}
+    - _NightTint: {r: 0.72, g: 0.78, b: 1, a: 1}
+    - _ShadowColor: {r: 0.54999995, g: 0.6, b: 0.85, a: 1}
+    - _TrunkColor: {r: 0.5, g: 0.33999997, b: 0.21999997, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
