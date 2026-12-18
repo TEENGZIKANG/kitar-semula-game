@@ -89,10 +89,9 @@ public class HireUploadStaff : MonoBehaviour
             return;
 
         Machine targetMachine = machine != null ? machine : manager.machine;
-        if (targetMachine == null || manager.earnMoney < hireCost)
+        if (targetMachine == null || !manager.TrySpendCurrency(hireCost))
             return;
 
-        manager.earnMoney -= hireCost;
         manager.SetUploadStaffHiredForCurrentFactory(true);
         MoneyAnimationController.AnimateSpend(hireCost, transform.position + Vector3.up * 0.25f);
         GameAudioSettings.PlayConfirm();

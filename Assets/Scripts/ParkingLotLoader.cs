@@ -50,12 +50,12 @@ public class ParkingLotLoader : MonoBehaviour
         {
             gameManager = GameObject.FindAnyObjectByType<GameManager>();
         }
-        if (truck!= null )
+        if (truck != null && gameManager != null)
         {
             TruckController truckProps = truck.GetComponent<TruckController>();
-            if(truckProps.isFull && player!=null)
+            if (truckProps != null && truckProps.isFull && player != null)
             {
-                gameManager.earnMoney += truckProps.Earn;
+                gameManager.AddCurrency(truckProps.Earn);
                 truck = null;
             }
 

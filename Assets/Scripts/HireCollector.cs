@@ -162,14 +162,13 @@ public class HireCollector : MonoBehaviour
             return;
         }
 
-        if (manager.earnMoney < hireCost)
+        if (!manager.TrySpendCurrency(hireCost))
         {
             Debug.Log("Not enough money to hire a collector.");
             GameAudioSettings.PlayError();
             return;
         }
 
-        manager.earnMoney -= hireCost;
         manager.SetCollectorHiredForCurrentFactory(true);
         manager.SaveFactoryProgress();
         MoneyAnimationController.AnimateSpend(hireCost, transform.position + Vector3.up * 0.25f);

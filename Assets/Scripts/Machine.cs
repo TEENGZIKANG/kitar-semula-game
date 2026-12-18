@@ -189,13 +189,12 @@ public class Machine : MonoBehaviour
         if (manager == null)
             return;
 
-        if (manager.earnMoney < purchaseCost)
+        if (!manager.TrySpendCurrency(purchaseCost))
         {
             GameAudioSettings.PlayError();
             return;
         }
 
-        manager.earnMoney -= purchaseCost;
         isPurchase = true;
         ApplyPurchaseVisuals();
         MoneyAnimationController.AnimateSpend(purchaseCost, transform.position + Vector3.up * 0.25f);

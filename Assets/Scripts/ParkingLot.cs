@@ -107,9 +107,8 @@ public class ParkingLot : MonoBehaviour
         if (gameManager == null || isPurchase)
             return;
 
-        if (gameManager.earnMoney >= purchaseCost)
+        if (gameManager.TrySpendCurrency(purchaseCost))
         {
-            gameManager.earnMoney -= purchaseCost;
             isPurchase = true;
             isUnloack = true;
             ClearTruckPreview();

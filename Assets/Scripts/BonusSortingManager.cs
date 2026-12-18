@@ -5,9 +5,11 @@ public sealed class BonusSortingManager : MonoBehaviour
 {
     public static BonusSortingManager Instance { get; private set; }
 
-    private readonly HashSet<long> scoredItems = new HashSet<long>();
+    private readonly HashSet<long> correctlySortedItems = new HashSet<long>();
+    private readonly HashSet<long> incorrectlySortedItems = new HashSet<long>();
 
     public int CorrectCount { get; private set; }
+    public int IncorrectCount { get; private set; }
 
     private void Awake()
     {
@@ -25,10 +27,22 @@ public sealed class BonusSortingManager : MonoBehaviour
         if (sortingEventId == 0 ||
             BonusSceneManager.Instance == null ||
             !BonusSceneManager.Instance.IsPlaying ||
-            !scoredItems.Add(sortingEventId))
+            !correctlySortedItems.Add(sortingEventId))
             return false;
 
         CorrectCount++;
+        return true;
+    }
+
+    public bool RegisterIncorrectSort(long sortingEventId)
+    {
+        if (sortingEventId == 0 ||
+            BonusSceneManager.Instance == null ||
+            !BonusSceneManager.Instance.IsPlaying ||
+            !incorrectlySortedItems.Add(sortingEventId))
+            return false;
+
+        IncorrectCount++;
         return true;
     }
 

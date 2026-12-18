@@ -60,6 +60,37 @@ public class GameManager : MonoBehaviour
     public int CurrentFactoryId => currentFactoryId;
     public bool CanSpawnBonusEventBubble => bonusEventSpawnReady && !bonusEventBubbleSpawned;
 
+    public void LoadPlayerProfile(PlayerProfileData profile)
+    {
+        if (profile == null)
+            return;
+
+        currentFactoryId = DefaultFactoryId;
+        earnMoney = Mathf.Max(0, profile.currency);
+        factories = profile.factoryProgress != null
+            ? new List<Factory>(profile.factoryProgress)
+            : new List<Factory>();
+    }
+
+    public bool TrySpendCurrency(int amount)
+    {
+        if (amount < 0 || earnMoney < amount)
+            return false;
+
+        earnMoney -= amount;
+        PlayerDatabaseManager.Instance?.SaveGameState(earnMoney, factories);
+        return true;
+    }
+
+    public void AddCurrency(int amount)
+    {
+        if (amount <= 0)
+            return;
+
+        earnMoney += amount;
+        PlayerDatabaseManager.Instance?.SaveGameState(earnMoney, factories);
+    }
+
     [Header("Player Slot")]
     public GameObject playerPrefab;
     public float moveSpeed = 5f;
@@ -160,10 +191,17 @@ public class GameManager : MonoBehaviour
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private IEnumerator Start()
     {
         if (duplicateManager)
-            return;
+            yield break;
+
+        PlayerDatabaseManager playerDatabase = PlayerDatabaseManager.Instance;
+        while (playerDatabase != null && !playerDatabase.IsReady)
+            yield return null;
+
+        if (playerDatabase != null && playerDatabase.HasActiveProfile)
+            LoadPlayerProfile(playerDatabase.ActiveProfile);
 
         if (spawnPoint == null || spawnPoint.Length < 3)
             System.Array.Resize(ref spawnPoint, 3);
@@ -187,7 +225,7 @@ public class GameManager : MonoBehaviour
         {
             CacheTownReturnSpawn();
             ScheduleTownPlayerSpawn();
-            return;
+            yield break;
         }
 
         GameObject player = GameObject.FindGameObjectWithTag("Player");
@@ -1204,6 +1242,7 @@ public class GameManager : MonoBehaviour
         }
 
         factory.hasProgress = true;
+        PlayerDatabaseManager.Instance?.SaveGameState(earnMoney, factories);
     }
 
     public Factory GetFactoryRecord(int id)
@@ -1271,16 +1310,16 @@ public class GameManager : MonoBehaviour
             return false;
 
         Factory factory = GetOrCreateFactory(id);
-        if (factory.isPurchased || earnMoney < cost)
+        if (factory.isPurchased || !TrySpendCurrency(cost))
             return false;
 
-        earnMoney -= cost;
         factory.isPurchased = true;
         factory.factoryType = typeName;
         factory.machineInput = machineInput;
         factory.townPosition = townPosition;
         factory.townRotation = townRotation.eulerAngles;
         MoneyAnimationController.AnimateSpend(cost, townPosition + Vector3.up * 0.25f);
+        PlayerDatabaseManager.Instance?.SaveGameState(earnMoney, factories);
         return true;
     }
 

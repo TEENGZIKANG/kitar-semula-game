@@ -169,11 +169,10 @@ public class Counter : MonoBehaviour
         if (gameManager == null)
             return;
 
-        if (gameManager.earnMoney >= purchaseCost)
+        if (gameManager.TrySpendCurrency(purchaseCost))
         {
             isPurchase = true;
             ApplyPurchaseAppearance();
-            gameManager.earnMoney -= purchaseCost;
             MoneyAnimationController.AnimateSpend(purchaseCost, transform.position + Vector3.up * 0.25f);
             GameAudioSettings.PlayConfirm();
             Debug.Log("Purchase! You have " + gameManager.earnMoney + " $ left.");
@@ -200,9 +199,8 @@ public class Counter : MonoBehaviour
         if (gameManager == null)
             return;
 
-        if (gameManager.earnMoney >= upgradeCost)
+        if (gameManager.TrySpendCurrency(upgradeCost))
         {
-            gameManager.earnMoney -= upgradeCost;
             isUpgrade = true;
             isHired = true;
             EnsureAssistantSpawned();
@@ -300,7 +298,7 @@ public class Counter : MonoBehaviour
         //player.AddIncome(10);
         int saleValue = output.GetComponentInChildren<OutputObject>().value;
         Vector3 incomePosition = output.transform.position;
-        gameManager.earnMoney += saleValue;
+        gameManager.AddCurrency(saleValue);
         MoneyAnimationController.AnimateEarn(saleValue, incomePosition);
 
         GameObject saleVisual = Instantiate(output.gameObject, output.transform.position, output.transform.rotation);

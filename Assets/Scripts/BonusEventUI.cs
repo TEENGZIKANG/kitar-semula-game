@@ -56,14 +56,16 @@ public sealed class BonusEventUI : MonoBehaviour
     private void DrawProgressCard(float scale)
     {
         float width = 350f * scale;
-        float height = 94f * scale;
+        float height = 118f * scale;
         Rect panel = new Rect((Screen.width - width) * 0.5f, 22f * scale, width, height);
         DrawCard(panel, Turquoise, scale);
 
         GUI.Label(new Rect(panel.x + 20f * scale, panel.y + 13f * scale,
             190f * scale, 25f * scale), "SPECIAL EVENT", titleStyle);
         GUI.Label(new Rect(panel.x + 20f * scale, panel.y + 45f * scale,
-            190f * scale, 26f * scale), "CORRECT SORTS  " + eventManager.CorrectSortedItems, bodyStyle);
+            190f * scale, 24f * scale), "CORRECT  " + eventManager.CorrectSortedItems, bodyStyle);
+        GUI.Label(new Rect(panel.x + 20f * scale, panel.y + 70f * scale,
+            190f * scale, 24f * scale), "INCORRECT  " + eventManager.IncorrectlySortedItems, bodyStyle);
 
         int seconds = Mathf.CeilToInt(eventManager.RemainingTime);
         GUI.Label(new Rect(panel.x + panel.width - 112f * scale, panel.y + 19f * scale,

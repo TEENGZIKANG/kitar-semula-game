@@ -34,8 +34,17 @@ public class Bin : MonoBehaviour
 
         foreach (InputObject inputObject in other.GetComponentsInChildren<InputObject>(true))
         {
-            if (inputObject == null || !AcceptsInput(inputObject.inputName))
+            if (inputObject == null)
                 continue;
+
+            if (!AcceptsInput(inputObject.inputName))
+            {
+                BonusSortingManager sortingManager = BonusSortingManager.Instance;
+                if (sortingManager != null)
+                    sortingManager.RegisterIncorrectSort(inputObject.SortingEventId);
+                PlayerDatabaseManager.Instance?.RecordSortResult(inputObject.SortingEventId, false);
+                continue;
+            }
 
             StartCoroutine(DropInput(inputObject));
         }
@@ -97,6 +106,7 @@ public class Bin : MonoBehaviour
             BonusSortingManager sortingManager = BonusSortingManager.Instance;
             if (sortingManager != null)
                 sortingManager.RegisterCorrectSort(input.SortingEventId);
+            PlayerDatabaseManager.Instance?.RecordSortResult(input.SortingEventId, true);
             Destroy(input.gameObject);
         }
 

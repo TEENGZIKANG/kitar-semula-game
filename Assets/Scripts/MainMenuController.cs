@@ -30,6 +30,7 @@ public sealed class MainMenuController : MonoBehaviour
     private CanvasGroup storyCanvasGroup;
     private RectTransform storyImageRect;
     private Text continuePrompt;
+    private ProfileSelectionUI profileSelectionUI;
     private GameObject menuRoot;
     private GameObject storyRoot;
     private bool canContinueStory;
@@ -45,6 +46,11 @@ public sealed class MainMenuController : MonoBehaviour
             Time.timeScale = 1f;
 
         CreateInterface();
+        profileSelectionUI = GetComponent<ProfileSelectionUI>();
+        if (profileSelectionUI == null)
+            profileSelectionUI = gameObject.AddComponent<ProfileSelectionUI>();
+        profileSelectionUI.ContinueRequested += BeginStory;
+        profileSelectionUI.BackRequested += ReturnToMainMenu;
         if (storyTexture == null)
             storyTexture = Resources.Load<Texture2D>("StoryIntroduction");
 
@@ -56,6 +62,7 @@ public sealed class MainMenuController : MonoBehaviour
         }
 
         playButton.interactable = false;
+        profileSelectionUI.Hide();
         storySprite = Sprite.Create(
             storyTexture,
             new Rect(0f, 0f, storyTexture.width, storyTexture.height),
@@ -67,6 +74,11 @@ public sealed class MainMenuController : MonoBehaviour
 
     private void Update()
     {
+        PlayerDatabaseManager database = PlayerDatabaseManager.Instance;
+        if (playButton != null)
+            playButton.interactable = menuReady && database != null && database.IsReady
+                && string.IsNullOrEmpty(database.StorageError);
+
         if (!canContinueStory || transitionStarted || !WasContinuePressed())
             return;
 
@@ -121,9 +133,9 @@ public sealed class MainMenuController : MonoBehaviour
         CreateText(menuRoot.transform, "A GREENER TOMORROW", 32, FontStyle.Bold,
             new Vector2(0f, 112f), new Vector2(900f, 56f), new Color(0.82f, 0.97f, 0.83f));
 
-        playButton = CreateButton(menuRoot.transform, "PLAY", new Vector2(0f, -45f),
+        playButton = CreateButton(menuRoot.transform, "START GAME", new Vector2(0f, -45f),
             new Color(0.17f, 0.56f, 0.29f, 1f));
-        playButton.onClick.AddListener(BeginStory);
+        playButton.onClick.AddListener(OpenProfileSelection);
 
         Button exitButton = CreateButton(menuRoot.transform, "EXIT GAME", new Vector2(0f, -150f),
             new Color(0.14f, 0.34f, 0.23f, 0.96f));
@@ -224,15 +236,43 @@ public sealed class MainMenuController : MonoBehaviour
             EventSystem.current.SetSelectedGameObject(playButton.gameObject);
     }
 
-    private void BeginStory()
+    private void OpenProfileSelection()
     {
-        if (!menuReady || transitionStarted || gameplayLoadStarted || storySprite == null)
+        PlayerDatabaseManager database = PlayerDatabaseManager.Instance;
+        if (!menuReady || transitionStarted || gameplayLoadStarted || profileSelectionUI == null
+            || database == null || !database.IsReady || !string.IsNullOrEmpty(database.StorageError))
             return;
 
+        menuRoot.SetActive(false);
+        profileSelectionUI.Show();
+    }
+
+    private void BeginStory()
+    {
+        PlayerDatabaseManager database = PlayerDatabaseManager.Instance;
+        if (!menuReady || transitionStarted || gameplayLoadStarted || storySprite == null
+            || database == null || !database.HasActiveProfile
+            || !string.IsNullOrEmpty(database.StorageError))
+            return;
+
+        profileSelectionUI.Hide();
+        menuRoot.SetActive(true);
         transitionStarted = true;
+        database.BeginSession();
         menuCanvasGroup.interactable = false;
         menuCanvasGroup.blocksRaycasts = false;
         StartCoroutine(ShowStoryIntroduction());
+    }
+
+    private void ReturnToMainMenu()
+    {
+        if (profileSelectionUI == null || transitionStarted || gameplayLoadStarted)
+            return;
+
+        profileSelectionUI.Hide();
+        menuRoot.SetActive(true);
+        if (EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(playButton.gameObject);
     }
 
     private IEnumerator ShowStoryIntroduction()
@@ -634,7 +674,9 @@ public sealed class MainMenuController : MonoBehaviour
 
     private static void ExitGame()
     {
-#if UNITY_EDITOR
+#if UNITY_WEBGL && !UNITY_EDITOR
+        WebGLExitUI.PromptExit();
+#elif UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #else
         Application.Quit();

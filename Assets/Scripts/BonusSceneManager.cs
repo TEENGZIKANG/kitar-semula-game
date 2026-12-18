@@ -29,6 +29,7 @@ public sealed class BonusSceneManager : MonoBehaviour
     private int finalReward;
     private float rewardMultiplier;
     private bool rewardAwarded;
+    private bool statisticsRecorded;
     private BonusSortingManager sortingManager;
     private BonusExitBoundary exitBoundary;
     private BonusEventUI eventUI;
@@ -38,6 +39,7 @@ public sealed class BonusSceneManager : MonoBehaviour
     public bool IsPlaying => state == EventState.Playing;
     public float RemainingTime => remainingTime;
     public int CorrectSortedItems => sortingManager != null ? sortingManager.CorrectCount : 0;
+    public int IncorrectlySortedItems => sortingManager != null ? sortingManager.IncorrectCount : 0;
     public float RewardMultiplier => rewardMultiplier;
     public int FinalReward => finalReward;
 
@@ -245,6 +247,7 @@ public sealed class BonusSceneManager : MonoBehaviour
         if (state != EventState.ExitConfirmation)
             return;
 
+        RecordEventStatistics(false);
         state = EventState.Leaving;
         TransitionToTown();
     }
@@ -296,11 +299,26 @@ public sealed class BonusSceneManager : MonoBehaviour
 
         rewardMultiplier = Mathf.Max(0.2f, CorrectSortedItems / 100f);
         finalReward = Mathf.FloorToInt(Mathf.Max(0, baseBonusAmount) * rewardMultiplier);
-        gameManager.earnMoney += finalReward;
+        gameManager.AddCurrency(finalReward);
+        RecordEventStatistics(true);
         rewardAwarded = true;
         state = EventState.Completed;
         Time.timeScale = 0f;
         SpecialEventBubble.ConsumeActive();
+    }
+
+    private void RecordEventStatistics(bool completed)
+    {
+        if (statisticsRecorded)
+            return;
+
+        PlayerDatabaseManager.Instance?.RecordSpecialEvent(
+            CorrectSortedItems,
+            IncorrectlySortedItems,
+            Mathf.Max(0f, durationSeconds - remainingTime),
+            completed ? finalReward : 0,
+            completed);
+        statisticsRecorded = true;
     }
 
     private void StopRubbishSpawning()

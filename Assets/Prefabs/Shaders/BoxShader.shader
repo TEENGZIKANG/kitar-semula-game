@@ -19,7 +19,7 @@ Shader "Recycle/Box"
         Tags { "RenderType"="Opaque" "Queue"="Geometry" "RenderPipeline"="UniversalPipeline" }
 
         HLSLINCLUDE
-        #include "RecycleCommon.hlsl"
+        #include "../RecycleCommon.hlsl"
 
         CBUFFER_START(UnityPerMaterial)
             half4 _CardColor;
