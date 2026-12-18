@@ -19,6 +19,7 @@ public static class WebGLBuild
         }
 
         string[] scenePaths = enabledScenes.Select(scene => scene.path).ToArray();
+        PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Disabled;
         BuildReport report = BuildPipeline.BuildPlayer(
             scenePaths,
             "docs",

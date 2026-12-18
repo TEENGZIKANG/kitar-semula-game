@@ -23,3 +23,5 @@
 *.pdb.meta
 *.mdb.meta
 sysinfo.txt
+!docs/Build/
+!docs/Build/**
